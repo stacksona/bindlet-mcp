@@ -1,0 +1,10 @@
+# Registry credentials and temporary publisher files
+.mcpregistry*
+key.pem
+key.hex
+*.pem
+*.key
+.env
+.env.*
+mcp-publisher
+mcp-publisher_*.tar.gz
