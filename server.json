@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.bindlet/mail",
+  "title": "Bindlet Mail",
+  "description": "Prepare and send physical letters, postcards and PDFs with human approval.",
+  "version": "1.0.0",
+  "websiteUrl": "https://bindlet.com/send-with-ai/",
+  "repository": {
+    "url": "https://github.com/stacksona/bindlet-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bindlet.com/mcp"
+    }
+  ]
+}
