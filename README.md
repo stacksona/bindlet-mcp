@@ -43,7 +43,6 @@ A draft does not send mail or charge the customer. Human authorization and payme
 - [Tool and argument reference](docs/tools.md)
 - [Machine-readable tool documentation](tools.json) (generated from the public endpoint; live schemas remain authoritative)
 - [Security and authorization](docs/security.md)
-- [Registry publishing](docs/publishing.md)
 - Support: support@bindlet.com
 
 This repository contains public integration documentation and registry metadata only. Bindlet is a hosted service; its proprietary implementation is not included. No local server installation or access to the private application repository is required.
