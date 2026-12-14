@@ -4,7 +4,7 @@ Bindlet connects AI assistants to physical postal mail. Prepare letters, postcar
 
 **Remote MCP endpoint:** `https://bindlet.com/mcp` (Streamable HTTP)
 
-**Registry namespace:** `com.bindlet/mail` (publication pending)
+**Registry namespace:** `com.bindlet/mail` ([official registry](https://registry.modelcontextprotocol.io/))
 
 ## Connect
 
@@ -40,6 +40,8 @@ A draft does not send mail or charge the customer. Human authorization and payme
 - [AI integration guide](https://bindlet.com/send-with-ai/)
 - [Registry manifest](server.json)
 - [Capabilities](docs/capabilities.md)
+- [Tool and argument reference](docs/tools.md)
+- [Machine-readable tool documentation](tools.json) (generated from the public endpoint; live schemas remain authoritative)
 - [Security and authorization](docs/security.md)
 - [Registry publishing](docs/publishing.md)
 - Support: support@bindlet.com
