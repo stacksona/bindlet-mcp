@@ -1,5 +1,11 @@
 name: MCP Registry
 on:
+  push:
+    branches: [main]
+    paths:
+      - server.json
+      - .github/workflows/publish.yml
+      - scripts/sync-tool-docs.mjs
   workflow_dispatch:
     inputs:
       publish:
@@ -12,6 +18,30 @@ permissions:
   contents: read
 
 jobs:
+  refresh-tool-docs:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Check out public documentation
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Generate documented schemas from live MCP tools/list
+        run: node scripts/sync-tool-docs.mjs
+      - name: Commit generated public documentation when changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add tools.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh public MCP tool schemas from live endpoint'
+          git push origin HEAD:main
+
   registry:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
@@ -32,7 +62,7 @@ jobs:
       - name: Validate manifest
         run: ./mcp-publisher validate
       - name: Authenticate and publish
-        if: inputs.publish
+        if: github.event_name == 'push' || inputs.publish
         env:
           MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
         shell: bash
