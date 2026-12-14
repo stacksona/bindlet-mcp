@@ -1,0 +1,46 @@
+name: MCP Registry
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to the official registry (requires DNS verification)
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out metadata
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive=mcp-publisher_linux_amd64.tar.gz
+          curl --fail --silent --show-error --location --output "$archive" "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.30/$archive"
+          printf '%s  %s\n' a0d546ee7d174b8c47465be5053df11992faf805cc13fb76720cb5c7b446247f "$archive" | sha256sum --check
+          tar -xzf "$archive" mcp-publisher
+      - name: Validate manifest
+        run: ./mcp-publisher validate
+      - name: Authenticate and publish
+        if: inputs.publish
+        env:
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$MCP_PRIVATE_KEY" ]]; then
+            echo "MCP_PRIVATE_KEY secret is required to publish." >&2
+            exit 1
+          fi
+          ./mcp-publisher login dns --domain bindlet.com
+          ./mcp-publisher publish
