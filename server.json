@@ -3,7 +3,7 @@
   "name": "com.bindlet/mail",
   "title": "Bindlet Mail",
   "description": "Prepare and send physical letters, postcards and PDFs with human approval.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://bindlet.com/send-with-ai/",
   "repository": {
     "url": "https://github.com/stacksona/bindlet-mcp",
