@@ -1,6 +1,6 @@
 # MCP tool reference
 
-The hosted MCP server at https://bindlet.com/mcp is the source of truth. This reference describes the published tool contract; use live `tools/list` to discover current availability, exact validation constraints, and tool annotations. The generated [tools.json](../tools.json) supplements missing property descriptions in a read-only documentation snapshot. It does not alter the live tool schemas.
+The hosted MCP server at https://bindlet.com/mcp is the source of truth. This reference describes the published tool contract; use live `tools/list` to discover current availability, exact validation constraints, and tool annotations. The generated [tools.json](../tools.json) preserves the live input and output schemas, tool descriptions, annotations and app visibility in a read-only documentation snapshot. It does not alter the live tool schemas.
 
 ## Guest mailing workflow
 
@@ -55,6 +55,10 @@ Draft creation and update options:
 - **security_pattern_page:** Optional privacy security-pattern page for eligible uploaded-PDF letters only.
 
 Call get_mailing_options after content and recipients are assembled, before the final review; obtain approval for paid options. Apply approved changes together, review the new revision, then request human certification and explicit payment. Larger batches may require browser review. For paid orders use protected management links; do not attempt to refund or cancel through MCP.
+
+## File uploads and revision changes
+
+Use `create_upload` with an editable draft and current revision. Upload raw bytes with the returned HTTP PUT URL and headers within 10 minutes. PDF letters accept application/pdf up to 10 MiB; native-template image uploads accept JPEG, PNG or WebP up to 5 MiB and require the selected template's declared image field. Requesting authorization may expire an unpaid checkout. A successful upload changes the revision and invalidates earlier previews. Neither action charges or sends mail. Refresh `get_mailing` after a conflict and request a new review link after changes.
 
 ## Organization tools (conditional)
 
