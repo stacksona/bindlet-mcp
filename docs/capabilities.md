@@ -11,6 +11,7 @@ Connect to https://bindlet.com/mcp and discover the current tool schemas and cap
 | Review a mailing | Obtain the exact preview, recipients, options and price |
 | Authorize and pay | Obtain human certification and use the supported payment workflow |
 | Track a mailing | Request permitted status or use the protected management link |
+| Verified Mailing Record | Download the full order and individual recipient PDFs after purchase; two-year availability |
 
 ## Pricing
 
@@ -22,6 +23,18 @@ Connect to https://bindlet.com/mcp and discover the current tool schemas and cap
 Standard postage and printing within the letter allowance are included. When available, Certified Mail adds $12.00 per recipient, security pattern adds $1.00 per recipient plus any physical-sheet production change, and Priority Processing adds $0.75 per recipient. Color and other options may change the quote. Organization volume prices and promotion eligibility are determined by the live service.
 
 Use `get_capabilities` for current Personal retail rates in USD cents, and `get_mailing_options` for exact draft-specific price deltas, availability, and applicable choices. The server quote is authoritative. [Live pricing](https://bindlet.com/llms/pricing.md).
+
+## Verified Mailing Record
+
+| Recipient band | At checkout | After checkout |
+| --- | ---: | ---: |
+| 1–10 | $0.69 | $1.99 |
+| 11–50 | $0.49 | $0.99 |
+| 51–100 | $0.29 | $0.69 |
+| 101–250 | $0.19 | $0.49 |
+| 251+ | $0.09 | $0.29 |
+
+Rates apply progressively to the recipients in each band. A single order entitlement covers all downloads, including recipient-specific records. Use the live quote before approval. This record is an auditable Bindlet record, not USPS independent proof of delivery.
 
 Example requests after connecting:
 

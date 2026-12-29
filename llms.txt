@@ -4,6 +4,8 @@
 
 Remote MCP endpoint: https://bindlet.com/mcp. Standard Personal rates are $4.49 first letter / $3.49 each additional, and $3.49 first postcard / $2.99 each additional. Standard postage is included; mailing options and discounts may change the final total. Call get_capabilities for current rates and get_mailing_options for draft-specific price deltas. Live server quotes are authoritative.
 
+Verified Mailing Record: optional purchase from $0.69 per recipient at checkout or $1.99 after checkout, with progressive volume rates. Existing get_mailing returns protected download links when purchased; no additional MCP tool is required. Use live capabilities and quotes for exact prices.
+
 ## Live service
 
 - [Official LLM discovery](https://bindlet.com/llms.txt): Curated information about sending mail.
