@@ -12,6 +12,17 @@ Connect to https://bindlet.com/mcp and discover the current tool schemas and cap
 | Authorize and pay | Obtain human certification and use the supported payment workflow |
 | Track a mailing | Request permitted status or use the protected management link |
 
+## Pricing
+
+| Standard Personal mailing | First recipient | Each additional recipient |
+| --- | ---: | ---: |
+| Letter (up to five B&W content pages) | $4.49 | $3.49 |
+| Postcard | $3.49 | $2.99 |
+
+Standard postage and printing within the letter allowance are included. When available, Certified Mail adds $12.00 per recipient, security pattern adds $1.00 per recipient plus any physical-sheet production change, and Priority Processing adds $0.75 per recipient. Color and other options may change the quote. Organization volume prices and promotion eligibility are determined by the live service.
+
+Use `get_capabilities` for current Personal retail rates in USD cents, and `get_mailing_options` for exact draft-specific price deltas, availability, and applicable choices. The server quote is authoritative. [Live pricing](https://bindlet.com/llms/pricing.md).
+
 Example requests after connecting:
 
 - Prepare a cancellation letter and ask me for any missing details.

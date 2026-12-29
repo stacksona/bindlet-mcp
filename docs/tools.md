@@ -1,6 +1,6 @@
 # MCP tool reference
 
-The hosted MCP server at https://bindlet.com/mcp is the source of truth. This reference describes the published tool contract; use live `tools/list` to discover current availability, exact validation constraints, and tool annotations. The generated [tools.json](../tools.json) preserves the live input and output schemas, tool descriptions, annotations and app visibility in a read-only documentation snapshot. It does not alter the live tool schemas.
+The hosted MCP server at https://bindlet.com/mcp is the source of truth. This reference describes the published tool contract; use live `tools/list` to discover current availability, exact validation constraints, and tool annotations. The [tools.json](../tools.json) snapshot documents input and output schemas, tool descriptions, annotations and app visibility. Its pricing capability is aligned to contract v19 in the primary service source; live discovery remains authoritative. It does not alter the live tool schemas.
 
 ## Guest mailing workflow
 
@@ -21,6 +21,8 @@ The hosted MCP server at https://bindlet.com/mcp is the source of truth. This re
 | create_checkout | mailing_id, idempotency_key, expected_revision, draft_sha256 | promo_code: eligible code; skip_promo: true only when explicitly declined |
 | cancel_mailing | mailing_id, idempotency_key | None |
 | track_mailing | mailing_id; email: email used for the paid order | None |
+
+Pricing: `get_capabilities` returns current Personal base and enhancement amounts in USD cents. Standard letter rates are $4.49 first / $3.49 additional and postcard rates are $3.49 first / $2.99 additional. Use the [live pricing document](https://bindlet.com/llms/pricing.md), then `get_mailing_options` for the draft-specific delta and the current mailing quote for the final payment amount. Never treat a published baseline as authorization or availability.
 
 Shared draft fields:
 
