@@ -36,7 +36,7 @@ A draft does not send mail or charge the customer. Human authorization and payme
 
 ## Pricing
 
-Standard Personal letters start at **$4.49** for the first recipient and **$3.49** for each additional recipient (up to five B&W content pages included). Postcards start at **$3.49** and **$2.99**, respectively. Standard postage is included. Certified Mail adds $12 per recipient where available.
+Standard Personal letters start at **$4.49** for the first recipient and **$3.49** for each additional recipient (up to five B&W content pages included). Postcards start at **$3.49** and **$2.99**, respectively. Standard postage is included. Certified Mail adds $11.99 per recipient where available. Color printing is $0.79 per physical sheet; additional B&W sheets beyond the included allowance are $0.49 per sheet. Priority Processing and Security Pattern Page are $0.99 per recipient; Private Letter and Cover Note are $0.79 per recipient. Security Pattern Page may change production-sheet charges.
 
 Verified Mailing Records are optional, starting at $0.69 per recipient at checkout or $1.99 after mailing. Progressive volume rates apply. One purchase covers complete and individual recipient PDFs for up to two years.
 
