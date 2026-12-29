@@ -57,7 +57,7 @@ Draft creation and update options:
 - **security_pattern_page:** Optional privacy security-pattern page for eligible uploaded-PDF letters only.
 - **verified_mailing_record:** Optional boolean; one paid entitlement covers the order and its individual recipient records. Obtain approval for the draft-specific price.
 
-For purchased records, `get_mailing` returns `verified_mailing_record.download_url` and recipient-specific `record_download_url` values. Share the protected links with the customer; the customer signs in to download. For unpurchased records, use the protected management link to purchase after the fact.
+For purchased records, `get_mailing` returns `verified_mailing_record.download_url` and recipient-specific `record_download_url` values. Share the protected customer links with the customer; the customer signs in to download. The original authorized agent may privately fetch `agent_download_url` or `agent_record_download_url` within ten minutes. Never publish those expiring scoped links. For unpurchased records, use the protected management link to purchase after the fact.
 
 Call get_mailing_options after content and recipients are assembled, before the final review; obtain approval for paid options. Apply approved changes together, review the new revision, then request human certification and explicit payment. Larger batches may require browser review. For paid orders use protected management links; do not attempt to refund or cancel through MCP.
 

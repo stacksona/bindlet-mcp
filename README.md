@@ -30,7 +30,7 @@ Configuration syntax differs by client. The host must support the relevant human
 - Assemble recipients and mailing options, including eligible certified mail.
 - Review exact mailing previews and prices.
 - Request human authorization and hand off approved mailings for payment.
-- Check mailing status and provide protected Verified Mailing Record download links when purchased.
+- Check mailing status and provide short-lived private agent and protected customer Verified Mailing Record download links when purchased.
 
 A draft does not send mail or charge the customer. Human authorization and payment approval are required before fulfillment. Availability and pricing are determined by the live service.
 
