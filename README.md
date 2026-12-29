@@ -30,13 +30,15 @@ Configuration syntax differs by client. The host must support the relevant human
 - Assemble recipients and mailing options, including eligible certified mail.
 - Review exact mailing previews and prices.
 - Request human authorization and hand off approved mailings for payment.
-- Check mailing status using the applicable access controls.
+- Check mailing status and provide short-lived private agent and protected customer Verified Mailing Record download links when purchased.
 
 A draft does not send mail or charge the customer. Human authorization and payment approval are required before fulfillment. Availability and pricing are determined by the live service.
 
 ## Pricing
 
 Standard Personal letters start at **$4.49** for the first recipient and **$3.49** for each additional recipient (up to five B&W content pages included). Postcards start at **$3.49** and **$2.99**, respectively. Standard postage is included. Certified Mail adds $12 per recipient where available.
+
+Verified Mailing Records are optional, starting at $0.69 per recipient at checkout or $1.99 after mailing. Progressive volume rates apply. One purchase covers complete and individual recipient PDFs for up to two years.
 
 Call `get_capabilities` for current retail rates, `get_mailing_options` for exact mailing-specific add-on prices, and use the returned quote before requesting approval or payment. These published examples are not a quote; see [live pricing for agents](https://bindlet.com/llms/pricing.md).
 

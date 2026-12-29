@@ -7,6 +7,6 @@ Bindlet is a remotely hosted service. A connection or draft is not authorization
 - Do not attempt to bypass authorization or reuse it after changes that require a fresh review.
 - Obtain payment approval through the supported payment flow.
 - Keep mailing data, addresses, document content and management links private.
-- Use the protected management flow for sensitive post-payment actions.
+- Use the protected management flow for sensitive post-payment actions, including purchasing or downloading Verified Mailing Records. The original authorized agent can fetch purchased records using short-lived, piece-scoped download links; never publish those links or infer that a record proves USPS delivery.
 
 The repository contains no customer data, API credentials, registry signing keys or application implementation. Report concerns to support@bindlet.com. For current policies, follow the links on [Bindlet](https://bindlet.com/).

@@ -1,6 +1,6 @@
 # MCP tool reference
 
-The hosted MCP server at https://bindlet.com/mcp is the source of truth. This reference describes the published tool contract; use live `tools/list` to discover current availability, exact validation constraints, and tool annotations. The [tools.json](../tools.json) snapshot documents input and output schemas, tool descriptions, annotations and app visibility. Its pricing capability is aligned to contract v19 in the primary service source; live discovery remains authoritative. It does not alter the live tool schemas.
+The hosted MCP server at https://bindlet.com/mcp is the source of truth. This reference describes the published tool contract; use live `tools/list` to discover current availability, exact validation constraints, and tool annotations. The [tools.json](../tools.json) snapshot documents input and output schemas, tool descriptions, annotations and app visibility. The schema snapshot is regenerated from the live service after deployment; live discovery remains authoritative. It does not alter the live tool schemas.
 
 ## Guest mailing workflow
 
@@ -9,7 +9,7 @@ The hosted MCP server at https://bindlet.com/mcp is the source of truth. This re
 | get_capabilities | None | None |
 | list_templates | None | format: filter letter or postcard templates |
 | list_promo_codes | None | subtotal_cents: current subtotal in cents for promotion eligibility |
-| create_mailing | idempotency_key: unique private draft key; management_email: order manager's email; format: letter or postcard; composition_mode: uploaded_pdf or native_template | template_id: selected template; recipient or recipients: address(es); return_address: sender; template_fields: selected template values; user_timezone: user's IANA timezone; service, tier, color, double_sided, mail_class, cover_note, security_pattern_page (see below) |
+| create_mailing | idempotency_key: unique private draft key; management_email: order manager's email; format: letter or postcard; composition_mode: uploaded_pdf or native_template | template_id: selected template; recipient or recipients: address(es); return_address: sender; template_fields: selected template values; user_timezone: user's IANA timezone; service, tier, color, double_sided, mail_class, cover_note, security_pattern_page, verified_mailing_record (see below) |
 | create_upload | mailing_id, idempotency_key, expected_revision; purpose: letter_pdf or template_image; mime_type: actual file MIME type | field: native template image field ID, omit for PDF |
 | update_mailing | mailing_id, idempotency_key, expected_revision; changes: only requested changes (see below) | None |
 | get_mailing_options | mailing_id, idempotency_key | None |
@@ -55,6 +55,9 @@ Draft creation and update options:
 - **mail_class:** Supported postal class returned by live capabilities/options, normally usps_first_class.
 - **cover_note:** Optional cover-note content for eligible uploaded-PDF letters only.
 - **security_pattern_page:** Optional privacy security-pattern page for eligible uploaded-PDF letters only.
+- **verified_mailing_record:** Optional boolean; one paid entitlement covers the order and its individual recipient records. Obtain approval for the draft-specific price.
+
+For purchased records, `get_mailing` returns `verified_mailing_record.download_url` and recipient-specific `record_download_url` values. Share the protected customer links with the customer; the customer signs in to download. The original authorized agent may privately fetch `agent_download_url` or `agent_record_download_url` within ten minutes. Never publish those expiring scoped links. For unpurchased records, use the protected management link to purchase after the fact.
 
 Call get_mailing_options after content and recipients are assembled, before the final review; obtain approval for paid options. Apply approved changes together, review the new revision, then request human certification and explicit payment. Larger batches may require browser review. For paid orders use protected management links; do not attempt to refund or cancel through MCP.
 
