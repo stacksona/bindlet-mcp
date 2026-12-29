@@ -1,13 +1,13 @@
 {
   "source": "https://bindlet.com/mcp",
   "method": "tools/list",
-  "serverVersion": "2.14.1",
-  "contractVersion": "18",
-  "note": "Documentation snapshot of the live public input and output schemas, copied without modification. The hosted endpoint remains authoritative.",
+  "serverVersion": "2.15.0",
+  "contractVersion": "19",
+  "note": "Source-aligned documentation snapshot: get_capabilities updated to match the Bindlet MCP pricing contract v19. Other tool definitions are unchanged from the previous live snapshot. The hosted endpoint remains authoritative.",
   "tools": [
     {
       "name": "get_capabilities",
-      "description": "Get dynamic Bindlet product availability, formats, and preview/payment capabilities. Returns current format availability, native template fields, upload limits, revision rules, certification and payment guidance. Call before creating a draft; use get_mailing_options for draft-specific prices. Does not create or change mailings.",
+      "description": "Get dynamic Bindlet product availability, formats, and preview/payment capabilities. Returns current Personal retail base prices and enhancement rates in USD cents, format availability, native template fields, upload limits, revision rules, certification and payment guidance. Call before creating a draft; use get_mailing_options for draft-specific prices. Does not create or change mailings.",
       "inputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -28,6 +28,14 @@
           "provider_mode": {
             "type": "string",
             "description": "Active provider mode."
+          },
+          "pricing": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {},
+            "description": "Current Personal retail base rates and enhancement unit amounts in USD cents; draft quote and live availability remain authoritative."
           },
           "formats": {
             "type": "object",

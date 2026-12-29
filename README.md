@@ -34,14 +34,22 @@ Configuration syntax differs by client. The host must support the relevant human
 
 A draft does not send mail or charge the customer. Human authorization and payment approval are required before fulfillment. Availability and pricing are determined by the live service.
 
+## Pricing
+
+Standard Personal letters start at **$4.49** for the first recipient and **$3.49** for each additional recipient (up to five B&W content pages included). Postcards start at **$3.49** and **$2.99**, respectively. Standard postage is included. Certified Mail adds $12 per recipient where available.
+
+Call `get_capabilities` for current retail rates, `get_mailing_options` for exact mailing-specific add-on prices, and use the returned quote before requesting approval or payment. These published examples are not a quote; see [live pricing for agents](https://bindlet.com/llms/pricing.md).
+
 ## Resources
 
+- [LLM discovery](https://bindlet.com/llms.txt)
+- [Live pricing for agents](https://bindlet.com/llms/pricing.md)
 - [Bindlet website](https://bindlet.com/)
 - [AI integration guide](https://bindlet.com/send-with-ai/)
 - [Registry manifest](server.json)
 - [Capabilities](docs/capabilities.md)
 - [Tool and argument reference](docs/tools.md)
-- [Machine-readable tool documentation](tools.json) (generated from the public endpoint; live schemas remain authoritative)
+- [Machine-readable tool documentation](tools.json) (source-aligned schema snapshot; live schemas remain authoritative)
 - [Security and authorization](docs/security.md)
 - Support: support@bindlet.com
 

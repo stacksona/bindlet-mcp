@@ -1,0 +1,15 @@
+# Bindlet Mail MCP
+
+> Bindlet is a hosted service for preparing and sending physical postal letters and postcards with human approval.
+
+Remote MCP endpoint: https://bindlet.com/mcp. Standard Personal rates are $4.49 first letter / $3.49 each additional, and $3.49 first postcard / $2.99 each additional. Standard postage is included; mailing options and discounts may change the final total. Call get_capabilities for current rates and get_mailing_options for draft-specific price deltas. Live server quotes are authoritative.
+
+## Live service
+
+- [Official LLM discovery](https://bindlet.com/llms.txt): Curated information about sending mail.
+- [Current prices](https://bindlet.com/llms/pricing.md): Live base rates, add-ons and quote guidance.
+- [Agent API and MCP](https://bindlet.com/llms/agent-api.md): Authorization, payment and status workflows.
+
+## Optional
+
+- [Public MCP integration guide](https://bindlet.com/send-with-ai/): Connection and use.
