@@ -1,6 +1,6 @@
 # Bindlet Mail MCP
 
-Bindlet connects AI assistants to physical postal mail. Prepare letters, postcards and PDF mailings, review the contents and recipients, authorize the mailing, and approve payment before fulfillment.
+Bindlet connects AI assistants to physical postal mail. Prepare letters, postcards and PDF mailings with optional gifts, review the contents and recipients, authorize the mailing, and approve payment before fulfillment.
 
 **Remote MCP endpoint:** `https://bindlet.com/mcp` (Streamable HTTP)
 
@@ -27,16 +27,16 @@ Configuration syntax differs by client. The host must support the relevant human
 
 - Discover current mailing capabilities and templates.
 - Prepare physical letters, postcards and supported PDF mailings.
-- Assemble recipients and mailing options, including eligible certified mail.
+- Assemble recipients and mailing options, including eligible Certified Mail and ready-to-send gifts.
 - Review exact mailing previews and prices.
 - Request human authorization and hand off approved mailings for payment.
-- Check mailing status and provide short-lived private agent and protected customer Verified Mailing Record download links when purchased.
+- Check mailing and gift shipment status, request order support, and retrieve purchased Verified Mailing Records.
 
 A draft does not send mail or charge the customer. Human authorization and payment approval are required before fulfillment. Availability and pricing are determined by the live service.
 
 ## Pricing
 
-Standard Personal letters start at **$4.49** for the first recipient and **$3.49** for each additional recipient (up to five B&W content pages included). Postcards start at **$3.49** and **$2.99**, respectively. Standard postage is included. Certified Mail adds $12 per recipient where available.
+Standard Personal letters start at **$4.49** for the first recipient and **$3.49** for each additional recipient (up to five B&W content pages included). Postcards start at **$3.49** and **$2.99**, respectively. Standard postage is included. Certified Mail adds $11.99 per recipient where available.
 
 Verified Mailing Records are optional, starting at $0.69 per recipient at checkout or $1.99 after mailing. Progressive volume rates apply. One purchase covers complete and individual recipient PDFs for up to two years.
 

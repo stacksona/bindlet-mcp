@@ -8,9 +8,11 @@ Connect to https://bindlet.com/mcp and discover the current tool schemas and cap
 | Send a postcard | Prepare supported front and back content using templates |
 | Send to multiple recipients | Prepare an eligible recipient batch in one mailing |
 | Certified mail | Select when the live service indicates eligibility |
+| Add ready-to-send gifts | Discover the live catalog and assign gifts to mailing recipients; customize printed products on the website |
 | Review a mailing | Obtain the exact preview, recipients, options and price |
 | Authorize and pay | Obtain human certification and use the supported payment workflow |
-| Track a mailing | Request permitted status or use the protected management link |
+| Track a mailing | Request permitted mailing and gift shipment status or use the protected management link |
+| Order support | Check item eligibility and submit authorized support requests |
 | Verified Mailing Record | Download the full order and individual recipient PDFs after purchase; two-year availability |
 
 ## Pricing
@@ -20,7 +22,7 @@ Connect to https://bindlet.com/mcp and discover the current tool schemas and cap
 | Letter (up to five B&W content pages) | $4.49 | $3.49 |
 | Postcard | $3.49 | $2.99 |
 
-Standard postage and printing within the letter allowance are included. When available, Certified Mail adds $12.00 per recipient, security pattern adds $1.00 per recipient plus any physical-sheet production change, and Priority Processing adds $0.75 per recipient. Color and other options may change the quote. Organization volume prices and promotion eligibility are determined by the live service.
+Standard postage and printing within the letter allowance are included. When available, Certified Mail adds $11.99 per recipient, security pattern adds $0.99 per recipient plus any physical-sheet production change, and Priority Processing adds $0.99 per recipient. Color and other options may change the quote. Gift variants and delivery fees are returned by the live catalog. Organization volume prices and promotion eligibility are determined by the live service.
 
 Use `get_capabilities` for current Personal retail rates in USD cents, and `get_mailing_options` for exact draft-specific price deltas, availability, and applicable choices. The server quote is authoritative. [Live pricing](https://bindlet.com/llms/pricing.md).
 

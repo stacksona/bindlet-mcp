@@ -1,6 +1,6 @@
 # MCP tool reference
 
-The hosted MCP server at https://bindlet.com/mcp is the source of truth. This reference describes the published tool contract; use live `tools/list` to discover current availability, exact validation constraints, and tool annotations. The [tools.json](../tools.json) snapshot documents input and output schemas, tool descriptions, annotations and app visibility. The schema snapshot is regenerated from the live service after deployment; live discovery remains authoritative. It does not alter the live tool schemas.
+The hosted MCP server at https://bindlet.com/mcp is the source of truth. This reference describes the published tool contract; use live `tools/list` to discover current availability, exact validation constraints, and tool annotations. The [tools.json](../tools.json) snapshot documents input and output schemas, tool descriptions, annotations and app visibility. The snapshot is captured from live discovery.
 
 ## Guest mailing workflow
 
@@ -21,6 +21,8 @@ The hosted MCP server at https://bindlet.com/mcp is the source of truth. This re
 | create_checkout | mailing_id, idempotency_key, expected_revision, draft_sha256 | promo_code: eligible code; skip_promo: true only when explicitly declined |
 | cancel_mailing | mailing_id, idempotency_key | None |
 | track_mailing | mailing_id; email: email used for the paid order | None |
+| get_order_support | mailing_id, idempotency_key | None |
+| request_order_support | mailing_id, idempotency_key, category, message | item_id, case_id, quantity |
 
 Pricing: `get_capabilities` returns current Personal base and enhancement amounts in USD cents. Standard letter rates are $4.49 first / $3.49 additional and postcard rates are $3.49 first / $2.99 additional. Use the [live pricing document](https://bindlet.com/llms/pricing.md), then `get_mailing_options` for the draft-specific delta and the current mailing quote for the final payment amount. Never treat a published baseline as authorization or availability.
 
@@ -56,10 +58,11 @@ Draft creation and update options:
 - **cover_note:** Optional cover-note content for eligible uploaded-PDF letters only.
 - **security_pattern_page:** Optional privacy security-pattern page for eligible uploaded-PDF letters only.
 - **verified_mailing_record:** Optional boolean; one paid entitlement covers the order and its individual recipient records. Obtain approval for the draft-specific price.
+- **gift_items:** On `update_mailing` only, replace ready-to-send gift assignments using `product_id`, `variant_id`, zero-based `recipient_index`, and `quantity` (1–20); maximum 40 assignments. Use `[]` to clear. Discover products, prices, and delivery fees in `get_capabilities.gifts`. Custom products require the website. Obtain approval, review the updated revision and use hosted payment for gift-inclusive orders without promotions. Authorized status includes item-level shipment tracking when available.
 
 For purchased records, `get_mailing` returns `verified_mailing_record.download_url` and recipient-specific `record_download_url` values. Share the protected customer links with the customer; the customer signs in to download. The original authorized agent may privately fetch `agent_download_url` or `agent_record_download_url` within ten minutes. Never publish those expiring scoped links. For unpurchased records, use the protected management link to purchase after the fact.
 
-Call get_mailing_options after content and recipients are assembled, before the final review; obtain approval for paid options. Apply approved changes together, review the new revision, then request human certification and explicit payment. Larger batches may require browser review. For paid orders use protected management links; do not attempt to refund or cancel through MCP.
+Call get_mailing_options after content and recipients are assembled, before the final review; obtain approval for paid options. Apply approved changes together, review the new revision, then request human certification and explicit payment. Larger batches may require browser review. For paid orders, use `get_order_support` to check item eligibility and existing cases. With user permission, submit billing, cancellation, refund, damage or other support requests using `request_order_support`; include an existing `case_id` to reply or appeal. Financial actions require review. Use the protected management link for customer self-service.
 
 ## File uploads and revision changes
 
