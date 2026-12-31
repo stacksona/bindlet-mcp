@@ -3,7 +3,7 @@
   "method": "tools/list",
   "serverVersion": "2.19.0",
   "contractVersion": "23",
-  "note": "Snapshot of the live tools/list contract. Live discovery remains authoritative.",
+  "note": "Documentation snapshot of the live public input and output schemas, copied without modification. The hosted endpoint remains authoritative.",
   "tools": [
     {
       "name": "get_order_support",
@@ -30,14 +30,6 @@
           "mailing_id",
           "idempotency_key"
         ]
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "openWorldHint": false,
-        "destructiveHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -69,6 +61,11 @@
           }
         },
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
       }
     },
     {
@@ -137,15 +134,6 @@
           "message"
         ]
       },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": true,
-        "idempotentHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -164,6 +152,12 @@
           }
         },
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "idempotentHint": false
       }
     },
     {
@@ -173,14 +167,6 @@
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {}
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "openWorldHint": false,
-        "destructiveHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -416,6 +402,11 @@
           }
         },
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
       }
     },
     {
@@ -434,14 +425,6 @@
             ]
           }
         }
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "openWorldHint": false,
-        "destructiveHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -507,6 +490,11 @@
           "templates"
         ],
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
       }
     },
     {
@@ -523,14 +511,6 @@
             "maximum": 9007199254740991
           }
         }
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "openWorldHint": false,
-        "destructiveHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -659,6 +639,11 @@
           "promo_codes"
         ],
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
       }
     },
     {
@@ -685,14 +670,6 @@
           "mailing_id",
           "idempotency_key"
         ]
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "openWorldHint": false,
-        "destructiveHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -846,6 +823,11 @@
           }
         },
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
       }
     },
     {
@@ -1370,15 +1352,6 @@
           "format",
           "composition_mode"
         ]
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "openWorldHint": false,
-        "destructiveHint": false,
-        "idempotentHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -2128,6 +2101,12 @@
           }
         },
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false,
+        "idempotentHint": true
       }
     },
     {
@@ -2179,15 +2158,6 @@
           "purpose",
           "mime_type"
         ]
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "openWorldHint": true,
-        "destructiveHint": true,
-        "idempotentHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -2251,6 +2221,12 @@
           "field"
         ],
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true,
+        "idempotentHint": false
       }
     },
     {
@@ -2819,14 +2795,6 @@
           "changes"
         ]
       },
-      "annotations": {
-        "readOnlyHint": false,
-        "openWorldHint": true,
-        "destructiveHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -3575,6 +3543,11 @@
           }
         },
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
       }
     },
     {
@@ -3603,25 +3576,6 @@
           "idempotency_key"
         ]
       },
-      "annotations": {
-        "readOnlyHint": true,
-        "openWorldHint": false,
-        "destructiveHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "_meta": {
-        "ui": {
-          "resourceUri": "ui://bindlet/mailing-status.html",
-          "visibility": [
-            "model",
-            "app"
-          ]
-        },
-        "openai/toolInvocation/invoking": "Checking mailing…",
-        "openai/toolInvocation/invoked": "Mailing status updated"
-      },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -4370,7 +4324,16 @@
           }
         },
         "additionalProperties": {}
-      }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "visibility": [
+        "model",
+        "app"
+      ]
     },
     {
       "name": "track_mailing",
@@ -4399,14 +4362,6 @@
           "email"
         ]
       },
-      "annotations": {
-        "readOnlyHint": true,
-        "openWorldHint": true,
-        "destructiveHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -4430,6 +4385,11 @@
           "account_url"
         ],
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true,
+        "destructiveHint": false
       }
     },
     {
@@ -4468,14 +4428,6 @@
           "idempotency_key"
         ]
       },
-      "annotations": {
-        "readOnlyHint": true,
-        "openWorldHint": true,
-        "destructiveHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -4504,6 +4456,11 @@
           "review_expires_at"
         ],
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true,
+        "destructiveHint": false
       }
     },
     {
@@ -4545,26 +4502,6 @@
           "expected_revision",
           "draft_sha256"
         ]
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "openWorldHint": false,
-        "destructiveHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "_meta": {
-        "ui": {
-          "resourceUri": "ui://bindlet/mailing-certification.html",
-          "visibility": [
-            "model",
-            "app"
-          ]
-        },
-        "openai/widgetAccessible": true,
-        "openai/toolInvocation/invoking": "Preparing authorization…",
-        "openai/toolInvocation/invoked": "Review authorization options"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -4761,7 +4698,16 @@
           }
         },
         "additionalProperties": {}
-      }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "visibility": [
+        "model",
+        "app"
+      ]
     },
     {
       "name": "certify_mailing",
@@ -4807,22 +4753,6 @@
           "draft_sha256"
         ]
       },
-      "annotations": {
-        "readOnlyHint": false,
-        "openWorldHint": false,
-        "destructiveHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
-      "_meta": {
-        "ui": {
-          "visibility": [
-            "app"
-          ]
-        },
-        "openai/widgetAccessible": true
-      },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -5018,7 +4948,15 @@
           }
         },
         "additionalProperties": {}
-      }
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": false,
+        "destructiveHint": false
+      },
+      "visibility": [
+        "app"
+      ]
     },
     {
       "name": "pay_mailing",
@@ -5062,14 +5000,6 @@
           "expected_revision",
           "draft_sha256"
         ]
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "openWorldHint": true,
-        "destructiveHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -5931,6 +5861,11 @@
           }
         },
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
       }
     },
     {
@@ -5981,14 +5916,6 @@
           "expected_revision",
           "draft_sha256"
         ]
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "openWorldHint": true,
-        "destructiveHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -6176,6 +6103,11 @@
           }
         },
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
       }
     },
     {
@@ -6202,14 +6134,6 @@
           "mailing_id",
           "idempotency_key"
         ]
-      },
-      "annotations": {
-        "readOnlyHint": false,
-        "openWorldHint": true,
-        "destructiveHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -6967,6 +6891,11 @@
           }
         },
         "additionalProperties": {}
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "openWorldHint": true,
+        "destructiveHint": true
       }
     },
     {
@@ -6976,14 +6905,6 @@
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {}
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -7047,6 +6968,11 @@
         ],
         "additionalProperties": {},
         "description": "Organization preview capabilities."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -7074,14 +7000,6 @@
             "maximum": 50
           }
         }
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -7154,6 +7072,11 @@
         ],
         "additionalProperties": {},
         "description": "Contact search page."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -7182,14 +7105,6 @@
           "format",
           "filename"
         ]
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -7226,6 +7141,11 @@
         ],
         "additionalProperties": {},
         "description": "Instructions for uploading PDF bytes."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -7235,14 +7155,6 @@
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {}
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -7292,6 +7204,11 @@
         ],
         "additionalProperties": {},
         "description": "Document inventory."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -7378,15 +7295,6 @@
           "assignments"
         ]
       },
-      "annotations": {
-        "readOnlyHint": false,
-        "destructiveHint": false,
-        "openWorldHint": false,
-        "idempotentHint": true
-      },
-      "execution": {
-        "taskSupport": "forbidden"
-      },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
@@ -7446,6 +7354,12 @@
         ],
         "additionalProperties": {},
         "description": "Review-only preparation and estimate."
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "idempotentHint": true
       }
     },
     {
@@ -7455,14 +7369,6 @@
         "$schema": "http://json-schema.org/draft-07/schema#",
         "type": "object",
         "properties": {}
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -7522,6 +7428,11 @@
         ],
         "additionalProperties": {},
         "description": "Preparation inventory."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     },
     {
@@ -7553,14 +7464,6 @@
         "required": [
           "preparation_id"
         ]
-      },
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "openWorldHint": false
-      },
-      "execution": {
-        "taskSupport": "forbidden"
       },
       "outputSchema": {
         "$schema": "http://json-schema.org/draft-07/schema#",
@@ -7722,6 +7625,11 @@
         ],
         "additionalProperties": {},
         "description": "Preparation details and paginated assignments."
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "openWorldHint": false
       }
     }
   ]
